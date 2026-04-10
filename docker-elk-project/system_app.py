@@ -26,10 +26,10 @@ logging.info("Connected to Elasticsearch")
 # across distributed systems and avoid ambiguity in log analysis.
 while True:
     data = {
-        "message": "System heartbeat log",
+        "event": "system_heart_beat",
+        "status": "working",
         "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "source": "app1_system",
-        "level": "info"
+        "source": "app1_system"
     }
 
     try:
@@ -39,4 +39,4 @@ while True:
         logging.warning("[APP1] Reconnecting to Elasticsearch...")
         es = connect()
 
-    time.sleep(5)
+    time.sleep(30)
